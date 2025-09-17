@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>System Cashout</title>
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --card:#0f1113;
+      --text:#e9eef1;
+      --green:#a8ff00;
+      --red:#ff3b30;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#070708 0%, #0b0b0c 100%);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:100%;
+      max-width:480px;
+      background:var(--card);
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      text-align:center;
+    }
+    .logo{
+      font-weight:700;
+      letter-spacing:0.6px;
+      margin-bottom:18px;
+      font-size:20px;
+    }
+    p.lead{margin:0 0 22px 0;color:rgba(233,238,241,0.8)}
+    .alert-note{margin-bottom:16px;font-size:14px;color:#ffcc00;font-weight:600}
+
+    .buttons{display:flex;gap:14px;flex-direction:column}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:18px 20px;
+      font-weight:700;
+      font-size:16px;
+      border:none;
+      cursor:pointer;
+      border-radius:var(--radius);
+      text-decoration:none;
+      color:#06110a;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .btn.green{background:linear-gradient(180deg,var(--green), #8be000); color:#002200}
+    .btn.red{
+      background:linear-gradient(180deg,var(--red), #e2332a);
+      color:#fff;
+      pointer-events:none;
+      opacity:0.5;
+    }
+    .btn.red.active{
+      pointer-events:auto;
+      opacity:1;
+    }
+
+    .small-note{margin-top:16px;font-size:13px;color:rgba(233,238,241,0.6)}
+
+    @media(min-width:560px){
+      .buttons{flex-direction:row}
+      .btn{flex:1}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="logo">Aviator — Lucratividade</div>
+    <p class="lead">Escolha uma opção abaixo para continuar.</p>
+    <div class="alert-note">Antes de entrar no Sistema Aviator, clique no botão <strong>Entrar no Grupo</strong>.</div>
+
+    <div class="buttons">
+      <a id="btnGroup" class="btn green" href="https://chat.whatsapp.com/Kca5cieTJl05ymuT9ckviW?mode=ac_t" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo WhatsApp">Entrar no Grupo</a>
+
+      <a id="btnSystem" class="btn red" href="https://berna1199.github.io/systen/" target="_blank" rel="noopener noreferrer" aria-label="Entrar no sistema Aviator">Entrar no Sistema Aviator</a>
+    </div>
+
+    <div class="small-note">Ao clicar, os links abrirão numa nova aba. Certifique-se de que o seu dispositivo permite abrir o WhatsApp.</div>
+  </main>
+
+  <script>
+    const btnGroup = document.getElementById('btnGroup');
+    const btnSystem = document.getElementById('btnSystem');
+
+    btnGroup.addEventListener('click', () => {
+      btnSystem.classList.add('active');
+    });
+  </script>
+</body>
+</html>
